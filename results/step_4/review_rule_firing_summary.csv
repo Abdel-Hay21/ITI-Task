@@ -1,0 +1,8 @@
+scanner_id,method,n_samples,n_flagged,firing_rate_pct,n_flag_repeat,n_flag_t2,n_flag_q_residual,n_flag_oob_pred
+3,unchanged,24,2,8.333333333333334,1,1,1,1
+4,unchanged,24,2,8.333333333333334,0,0,1,1
+11,unchanged,24,3,12.5,0,1,0,3
+22,unchanged,24,3,12.5,2,1,0,1
+41,sst,24,3,12.5,1,1,1,1
+41,unchanged,24,3,12.5,1,1,1,1
+52,unchanged,24,1,4.166666666666667,0,1,1,0

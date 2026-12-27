@@ -1,0 +1,83 @@
+{
+  "failure_investigation": {
+    "primary_sample_id": 11,
+    "primary_target": "TLC/SUM",
+    "primary_reference_value": 35.07462686567165,
+    "primary_follows": "sample",
+    "primary_min_abs_error_across_scanners": 12.638162146402653,
+    "primary_max_abs_error_across_scanners": 20.21194188466859,
+    "primary_error_range": [
+      -20.21194188466859,
+      -12.638162146402653
+    ],
+    "secondary_sample_id": 25,
+    "secondary_scanner_id": 22,
+    "secondary_follows": "scanner",
+    "secondary_outlier_error": 18.84572135966399,
+    "secondary_other_source_max_abs_error": 4.28216771330842
+  },
+  "deployment_criteria": {
+    "max_rmsep": 6.5,
+    "min_r2": 0.8,
+    "max_abs_bias": 2.0,
+    "require_6_standards": true
+  },
+  "deployment_decisions": [
+    {
+      "target": "TLC/SUM",
+      "source_model": "pls_raw",
+      "decision": "deploy_with_sst_6_standards",
+      "unchanged_rmsep": 6.327395985523533,
+      "unchanged_mae": 4.767991767141718,
+      "unchanged_bias": -2.703200048028512,
+      "unchanged_r2": 0.8258497669655344,
+      "sst_rmsep": 6.090328958581485,
+      "sst_mae": 4.700206671993565,
+      "sst_bias": -1.872614387598895,
+      "sst_r2": 0.8386549921412894,
+      "bootstrap_delta_mae": -0.06778509514815223,
+      "bootstrap_ci_low": -0.8136305068780205,
+      "bootstrap_ci_high": 0.6418616915590064,
+      "prob_sst_improves_mae": 0.567,
+      "sst_meets_accuracy": true,
+      "sst_improves_all_metrics": true,
+      "worst_5std_rmsep": 7.2711443962957425,
+      "rationale": "SST meets deployment criteria (RMSEP=6.09 <= 6.5, R2=0.839 >= 0.8, |Bias|=1.87 <= 2.0) and improves RMSEP, MAE, and bias over unchanged on Scanner 41.",
+      "standard_requirement_caveat": "Requires all 6 paired standards; worst 5-standard drop increases RMSEP to 7.27 (above unchanged 6.33)."
+    },
+    {
+      "target": "Starch/SUM",
+      "source_model": "pls_absorbance",
+      "decision": "deploy_with_sst_6_standards",
+      "unchanged_rmsep": 4.850168414426073,
+      "unchanged_mae": 3.973623618981844,
+      "unchanged_bias": -0.9447916296963856,
+      "unchanged_r2": 0.8480004665823027,
+      "sst_rmsep": 4.539309005852817,
+      "sst_mae": 3.548257796737987,
+      "sst_bias": -0.36674278346954486,
+      "sst_r2": 0.8668601350919478,
+      "bootstrap_delta_mae": -0.4253658222438568,
+      "bootstrap_ci_low": -1.406127926123523,
+      "bootstrap_ci_high": 0.6002292869591862,
+      "prob_sst_improves_mae": 0.7924,
+      "sst_meets_accuracy": true,
+      "sst_improves_all_metrics": true,
+      "worst_5std_rmsep": 5.7508576208006925,
+      "rationale": "SST meets deployment criteria (RMSEP=4.54 <= 6.5, R2=0.867 >= 0.8, |Bias|=0.37 <= 2.0) and improves RMSEP, MAE, and bias over unchanged on Scanner 41.",
+      "standard_requirement_caveat": "Requires all 6 paired standards; worst 5-standard drop increases RMSEP to 5.75 (above unchanged 4.85)."
+    }
+  ],
+  "sfm_justification_criteria": [
+    "1. Cross-scanner / multi-batch shift exceeds what 6 paired standards and linear SST can correct (e.g., high Q-residuals or residual bias persisting across held-out instruments).",
+    "2. Severe label scarcity on new products or batches where pretrained spectral embeddings (fixed encoder + simple head) outperform PLS trained from scratch on identical grouped splits.",
+    "3. Persistent nonlinear curvature or long-range band interactions across wavelengths (e.g., residual curvature at high/low concentrations that PLS cannot linearize even in absorbance space).",
+    "4. Prerequisite validation evidence: an SFM must beat PLS on the exact same held-out samples, wavelength range/units, and grouped split design (not solely on spectral reconstruction)."
+  ],
+  "saved_plots": [
+    "results\\step_4\\plots\\bootstrap_delta_mae_distribution.png",
+    "results\\step_4\\plots\\scanner_metrics_comparison.png",
+    "results\\step_4\\plots\\failure_investigation.png",
+    "results\\step_4\\plots\\review_rule_diagnostics.png"
+  ]
+}

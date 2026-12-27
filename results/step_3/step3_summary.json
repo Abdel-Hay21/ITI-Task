@@ -1,0 +1,16 @@
+{
+  "comparison_source_scanner": 3,
+  "sst_reference_scanner": 3,
+  "target_scanner": 41,
+  "n_standards": 6,
+  "sst_n_components": 2,
+  "selected_models": {
+    "TLC/SUM": "pls_raw",
+    "Starch/SUM": "pls_absorbance"
+  },
+  "saved_plots": [
+    "results\\step_3\\plots\\paired_predictions_scanner3_vs_41.png",
+    "results\\step_3\\plots\\transfer_error_comparison.png",
+    "results\\step_3\\plots\\standard_sensitivity_leave_one_out.png"
+  ]
+}

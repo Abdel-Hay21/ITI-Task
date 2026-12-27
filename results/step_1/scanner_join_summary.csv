@@ -1,0 +1,8 @@
+scanner_id,total_scans,labeled_scans,blind_scans,unique_samples,missing_expected_readings,duplicate_readings
+3,90,72,18,30,0,0
+4,90,72,18,30,0,0
+11,90,72,18,30,0,0
+22,90,72,18,30,0,0
+41,90,72,18,30,0,0
+52,90,72,18,30,0,0
+74,90,72,18,30,0,0
